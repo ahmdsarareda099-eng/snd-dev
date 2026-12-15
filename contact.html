@@ -28,16 +28,19 @@
             <div class="contact-card">
                 <h2>جاهز لإطلاق مشروعك؟</h2>
                 <p>أرسل تفاصيل فكرتك وسيتواصل معك فريق <strong>SND</strong> فوراً</p>
-                <form id="contactForm">
-                    <input type="text" id="name" placeholder="الاسم الكريم" required>
-                    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
-                    <select id="serviceType" required>
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="8dd09431-3f1c-4c49-945b-d1860def14ec">
+                    <input type="hidden" name="subject" value="طلب مشروع جديد من موقع SND">
+
+                    <input type="text" id="name" name="name" placeholder="الاسم الكريم" required>
+                    <input type="email" id="email" name="email" placeholder="البريد الإلكتروني" required>
+                    <select id="serviceType" name="serviceType" required>
                         <option value="" disabled selected>اختر نوع الخدمة المطلوبة</option>
-                        <option value="landing">تصميم صفحة هبوط</option>
-                        <option value="website">موقع تعريفي متكامل</option>
-                        <option value="fix">تعديل وإصلاح موقع</option>
+                        <option value="تصميم صفحة هبوط">تصميم صفحة هبوط</option>
+                        <option value="موقع تعريفي متكامل">موقع تعريفي متكامل</option>
+                        <option value="تعديل وإصلاح موقع">تعديل وإصلاح موقع</option>
                     </select>
-                    <textarea id="message" rows="4" placeholder="اشرح لنا فكرة موقعك باختصار..." required></textarea>
+                    <textarea id="message" name="message" rows="4" placeholder="اشرح لنا فكرة موقعك باختصار..." required></textarea>
                     <button type="submit" class="btn-primary">إرسال الطلب الآن 🚀</button>
                 </form>
                 <p id="formMessage" class="hidden"></p>
