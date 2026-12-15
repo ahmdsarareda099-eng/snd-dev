@@ -24,11 +24,38 @@ const contactForm = document.getElementById('contactForm');
 const formMessage = document.getElementById('formMessage');
 
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('name').value;
-        formMessage.textContent = `أهلاً بك يا ${name}! تم استلام طلبك في SND بنجاح، سنتواصل معك قريباً.`;
-        formMessage.classList.remove('hidden');
-        contactForm.reset();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'جاري الإرسال... ⏳';
+        submitBtn.disabled = true;
+
+        const formData = new FormData(contactForm);
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                const name = document.getElementById('name').value;
+                formMessage.style.color = '#10b981';
+                formMessage.textContent = `أهلاً بك يا ${name}! تم استلام طلبك في SND بنجاح، سنتواصل معك قريباً.`;
+                contactForm.reset();
+            } else {
+                formMessage.style.color = '#ef4444';
+                formMessage.textContent = 'حدث خطأ أثناء الإرسال، حاول مرة أخرى.';
+            }
+        } catch (error) {
+            formMessage.style.color = '#ef4444';
+            formMessage.textContent = 'تعذر الاتصال، تأكد من اتصالك بالإنترنت.';
+        } finally {
+            formMessage.classList.remove('hidden');
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
     });
 }
