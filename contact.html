@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SND | تواصل معنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">SND<span>.DEV</span></a>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">الرئيسية</a>
+            <a href="services.html">خدماتنا</a>
+            <a href="portfolio.html">أعمالنا السابقة</a>
+            <a href="contact.html" class="active">تواصل معنا</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="themeToggle">☀️</button>
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="contact">
+            <div class="contact-card">
+                <h2>جاهز لإطلاق مشروعك؟</h2>
+                <p>أرسل تفاصيل فكرتك وسيتواصل معك فريق <strong>SND</strong> فوراً</p>
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="الاسم الكريم" required>
+                    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+                    <select id="serviceType" required>
+                        <option value="" disabled selected>اختر نوع الخدمة المطلوبة</option>
+                        <option value="landing">تصميم صفحة هبوط</option>
+                        <option value="website">موقع تعريفي متكامل</option>
+                        <option value="fix">تعديل وإصلاح موقع</option>
+                    </select>
+                    <textarea id="message" rows="4" placeholder="اشرح لنا فكرة موقعك باختصار..." required></textarea>
+                    <button type="submit" class="btn-primary">إرسال الطلب الآن 🚀</button>
+                </form>
+                <p id="formMessage" class="hidden"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>تم التصميم والتطوير بواسطة <strong>ABO SND</strong> © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
